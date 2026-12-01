@@ -76,10 +76,57 @@ world = [blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space
 
 drawScene(game_scene,worldbg, world);
 
-
-function direction = getDirection(currentQuarter)
+while(gameOn)
     
-    direction = 1;
+    [rowClicked, columnClicked] = getMouseInput(game_scene);
+    
+    if(rowClicked == 10 && columnClicked < 6 && columnClicked > 1)
+        currDie = dieRoll();
+        world(10,8) = currDie;
+    end
 
-    if currentQuarter > 1 && currentQuarter < 3
+    %Handle board movement
+
+    %Change current space back to blank
+    world(playerRow, playerCol) = blank_Space;
+
+    if(mod(turn, 2) == 0)
+        [nextRow, nextCol] = moveToNextPress(turn);
+        playerRow = nextRow;
+        playerCol = nextCol;
+
+        % Logic for direction change: Every even turn: direction  += 1, if turn == 4: turn => 1 
+        if direction < 4
+            direction = direction + 1;
+        else
+            direction = 1;
+        end
+
+    else
+        moveSpaces = currDie - 858; % subtract the sprite number to get the spaces moved
+        switch direction
+            case 1 % up
+                playerRow = playerRow - moveSpaces;
+            case 2 % right
+                playerCol = playerCol + moveSpaces;
+            case 3 % down
+                playerRow = playerRow + moveSpaces;
+            case 4 % left
+                playerCol = playerCol - moveSpaces;
+        end
+        
+    end
+
+    world(playerRow, playerCol) = player_P;
+    
+    if turn == 8
+        turn = 1;
+    else 
+        turn = turn + 1;
+    end
+
+
+    drawScene(game_scene,worldbg, world);
+
+end
         
