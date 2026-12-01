@@ -4,7 +4,7 @@ close all
 
 gameOne = 1;
 
-%Sprites in use
+%Sprites for spaces
 blank_Space = 1;
 blue_Whole = 169;
 oran_Whole = 170;
@@ -21,6 +21,27 @@ purp_botL = 235;
 purp_botR = 236;
 player_P = 137;
 
+%Sprites for die
+letter_R = 1016;
+letter_O = 1013;
+letter_L = 991;
+currDie = 859;
+
+%Variables for health
+personalHealth = 5;
+workHealth = 5;
+businessHealth = 5;
+
+%Sprites for health numbers
+letter_W = 1021;
+letter_P = 1014;
+letter_B = 981;
+number_0 = 948;
+personalSprite = number_0 + personalHealth;
+workSprite = number_0 + workHealth;
+businessSprite = number_0 + businessHealth;
+
+
 game_scene = simpleGameEngine('retro_packV4.png',16,16,5,[245,245,245]);
 
 worldbg = [blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
@@ -30,7 +51,12 @@ worldbg = [blank_Space blank_Space blank_Space blank_Space blank_Space blank_Spa
     blank_Space purp_Whole blank_Space blank_Space blank_Space blank_Space blank_Space purp_Whole blank_Space;
     blank_Space oran_Whole blank_Space blank_Space blank_Space blank_Space blank_Space gren_Whole blank_Space;
     blank_Space blue_topL blue_topR blank_Space blank_Space blank_Space purp_topL purp_topR blank_Space;
-    blank_Space blue_botL blue_botR gren_Whole purp_Whole oran_Whole purp_botL purp_botR blank_Space;
+    blank_Space player_P blue_botR gren_Whole purp_Whole oran_Whole purp_botL purp_botR blank_Space;
+    blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
+    blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
+    blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
+    blank_Space letter_P blank_Space blank_Space letter_W blank_Space blank_Space letter_B blank_Space;
+    blank_Space personalSprite blank_Space blank_Space workSprite blank_Space blank_Space businessSprite blank_Space;
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space];
 
 world = [blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
@@ -41,9 +67,15 @@ world = [blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
+    blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
+    blank_Space letter_R letter_O letter_L letter_L blank_Space blank_Space currDie blank_Space;
+    blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
+    blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
+    blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;];
 
 drawScene(game_scene,worldbg, world);
+
 
 function direction = getDirection(currentQuarter)
     
