@@ -12,6 +12,6 @@
 
 7) Add comments
 
-8) Change roll and dice position
+8) Change roll and dice position + edit die not changing
 
 
