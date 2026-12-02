@@ -12,4 +12,6 @@
 
 7) Add comments
 
+8) Change roll and dice position
+
 
