@@ -2,7 +2,11 @@ clear
 clc
 close all
 
-gameOne = 1;
+gameOn = 1;
+turn = 1;
+playerRow = 7;
+playerCol = 2;
+direction = 1; % 1 = up, 2 = right, 3 = down, 4 = left
 
 %Sprites for spaces
 blank_Space = 1;
@@ -51,7 +55,7 @@ worldbg = [blank_Space blank_Space blank_Space blank_Space blank_Space blank_Spa
     blank_Space purp_Whole blank_Space blank_Space blank_Space blank_Space blank_Space purp_Whole blank_Space;
     blank_Space oran_Whole blank_Space blank_Space blank_Space blank_Space blank_Space gren_Whole blank_Space;
     blank_Space blue_topL blue_topR blank_Space blank_Space blank_Space purp_topL purp_topR blank_Space;
-    blank_Space player_P blue_botR gren_Whole purp_Whole oran_Whole purp_botL purp_botR blank_Space;
+    blank_Space blue_botL blue_botR gren_Whole purp_Whole oran_Whole purp_botL purp_botR blank_Space;
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
@@ -65,7 +69,7 @@ world = [blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
-    blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
+    blank_Space player_P blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
     blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space blank_Space;
     blank_Space letter_R letter_O letter_L letter_L blank_Space blank_Space currDie blank_Space;
@@ -102,6 +106,8 @@ while(gameOn)
             direction = 1;
         end
 
+        % Add corner space message dialog
+
     else
         moveSpaces = currDie - 858; % subtract the sprite number to get the spaces moved
         switch direction
@@ -115,6 +121,8 @@ while(gameOn)
                 playerCol = playerCol - moveSpaces;
         end
         
+    % Add event choice space box  
+
     end
 
     world(playerRow, playerCol) = player_P;
@@ -129,4 +137,3 @@ while(gameOn)
     drawScene(game_scene,worldbg, world);
 
 end
-        
